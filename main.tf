@@ -1,5 +1,6 @@
 provider "azurerm" {
   features {}
+  subscription_id = "6842360a-33a6-4d0c-bbfe-a79f3f41a52a"
 }
 
 resource "azurerm_resource_group" "rg" {
@@ -38,7 +39,7 @@ resource "azurerm_public_ip" "pip" {
   name                = "myPublicIP"
   location            = azurerm_resource_group.rg.location
   resource_group_name = azurerm_resource_group.rg.name
-  allocation_method   = "Dynamic"
+  allocation_method   = "Static"
 }
 
 resource "azurerm_linux_virtual_machine" "vm" {
@@ -60,5 +61,11 @@ resource "azurerm_linux_virtual_machine" "vm" {
     offer     = "UbuntuServer"
     sku       = "18.04-LTS"
     version   = "latest"
+  }
+
+  admin_ssh_key {
+    
+    username = "azureuser"
+    public_key = file("C:/Users/Kevin/.ssh/id_rsa.pub")
   }
 }
